@@ -1,0 +1,118 @@
+{
+  "python": [
+    {
+      "id": "py1",
+      "question": "What is the difference between a list and a tuple in Python?",
+      "model_answer": "A list is mutable, meaning its elements can be changed, added, or removed after creation, and it is defined using square brackets. A tuple is immutable, so once created its elements cannot be modified, and it is defined using parentheses. Lists are generally used for collections that may change, while tuples are used for fixed collections of items and can be used as dictionary keys because they are hashable.",
+      "keywords": ["mutable", "immutable", "square brackets", "parentheses", "hashable", "dictionary keys", "fixed"]
+    },
+    {
+      "id": "py2",
+      "question": "Explain how Python handles memory management.",
+      "model_answer": "Python manages memory automatically using a private heap where all objects and data structures are stored. It uses reference counting to track how many references point to an object, and a garbage collector to detect and clean up reference cycles that reference counting alone cannot free. The memory manager also uses object-specific allocators for efficiency.",
+      "keywords": ["reference counting", "garbage collector", "heap", "cycles", "allocator", "automatic"]
+    },
+    {
+      "id": "py3",
+      "question": "What are Python decorators and why are they used?",
+      "model_answer": "A decorator is a function that takes another function as input and extends or modifies its behavior without permanently changing it. Decorators are commonly used for logging, access control, caching, and timing functions. They are applied using the @decorator_name syntax placed above a function definition.",
+      "keywords": ["higher order function", "wrapper", "@ syntax", "logging", "caching", "modify behavior"]
+    },
+    {
+      "id": "py4",
+      "question": "What is the Global Interpreter Lock (GIL) in Python?",
+      "model_answer": "The Global Interpreter Lock is a mutex that allows only one thread to execute Python bytecode at a time in the CPython interpreter, even on multi core systems. This means CPU bound multi threaded programs do not get true parallelism, though I O bound programs can still benefit from threading. Multiprocessing is often used to achieve true parallel execution.",
+      "keywords": ["mutex", "one thread", "cpython", "bytecode", "multiprocessing", "parallelism", "threading"]
+    },
+    {
+      "id": "py5",
+      "question": "What is the difference between deep copy and shallow copy?",
+      "model_answer": "A shallow copy creates a new object but inserts references to the same nested objects found in the original, so changes to nested objects affect both copies. A deep copy recursively copies all nested objects, creating a fully independent clone. The copy module provides copy dot copy for shallow copies and copy dot deepcopy for deep copies.",
+      "keywords": ["shallow copy", "deep copy", "nested objects", "references", "copy module", "independent"]
+    }
+  ],
+  "sql": [
+    {
+      "id": "sql1",
+      "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+      "model_answer": "An INNER JOIN returns only the rows that have matching values in both tables. A LEFT JOIN returns all rows from the left table and the matched rows from the right table, filling in NULLs where there is no match. LEFT JOIN is useful when you need to preserve all records from the primary table.",
+      "keywords": ["matching rows", "left table", "null", "all rows", "right table"]
+    },
+    {
+      "id": "sql2",
+      "question": "What is database normalization and why is it important?",
+      "model_answer": "Normalization is the process of organizing data in a database to reduce redundancy and improve data integrity by dividing large tables into smaller related tables and defining relationships between them. Common normal forms include first, second, and third normal form. It helps avoid update, insert, and delete anomalies.",
+      "keywords": ["redundancy", "data integrity", "normal form", "anomalies", "relationships", "tables"]
+    },
+    {
+      "id": "sql3",
+      "question": "Explain the difference between WHERE and HAVING clauses.",
+      "model_answer": "The WHERE clause filters rows before any grouping or aggregation happens and cannot use aggregate functions. The HAVING clause filters groups after the GROUP BY aggregation has been applied and can use aggregate functions like COUNT or SUM to filter grouped results.",
+      "keywords": ["filters rows", "before grouping", "aggregate functions", "group by", "after aggregation"]
+    },
+    {
+      "id": "sql4",
+      "question": "What are indexes and how do they improve query performance?",
+      "model_answer": "An index is a database object that improves the speed of data retrieval by creating a sorted structure, often a B tree, on one or more columns. It allows the database engine to locate rows without scanning the entire table. However, indexes add overhead to insert, update, and delete operations and consume additional storage.",
+      "keywords": ["b tree", "sorted structure", "faster retrieval", "overhead", "storage", "scanning"]
+    },
+    {
+      "id": "sql5",
+      "question": "What is a primary key versus a foreign key?",
+      "model_answer": "A primary key uniquely identifies each record in a table and cannot contain null values. A foreign key is a column or set of columns in one table that references the primary key in another table, establishing a relationship between the two tables and enforcing referential integrity.",
+      "keywords": ["unique", "not null", "references", "relationship", "referential integrity"]
+    }
+  ],
+  "dsa": [
+    {
+      "id": "dsa1",
+      "question": "Explain the time complexity difference between a hash map and a binary search tree for lookups.",
+      "model_answer": "A hash map provides average case constant time O(1) lookups by computing a hash of the key to locate its bucket, though worst case can degrade to O(n) with poor hashing or many collisions. A balanced binary search tree provides O(log n) lookups by comparing keys and traversing left or right, and it maintains sorted order, which a hash map does not.",
+      "keywords": ["o(1)", "o(log n)", "hash", "collisions", "sorted order", "average case", "worst case"]
+    },
+    {
+      "id": "dsa2",
+      "question": "What is the difference between BFS and DFS traversal?",
+      "model_answer": "Breadth First Search explores a graph level by level using a queue, visiting all neighbors of a node before moving deeper, which makes it useful for finding the shortest path in unweighted graphs. Depth First Search explores as far as possible along a branch using a stack or recursion before backtracking, and is useful for tasks like cycle detection and topological sorting.",
+      "keywords": ["queue", "stack", "level by level", "shortest path", "backtracking", "recursion"]
+    },
+    {
+      "id": "dsa3",
+      "question": "How does quicksort work and what is its average time complexity?",
+      "model_answer": "Quicksort works by selecting a pivot element, partitioning the array so elements smaller than the pivot go to the left and larger elements go to the right, then recursively sorting the partitions. Its average time complexity is O(n log n), but the worst case is O(n squared) when the pivot choices are poor, such as with an already sorted array and a naive pivot strategy.",
+      "keywords": ["pivot", "partition", "o(n log n)", "worst case", "recursive", "divide and conquer"]
+    }
+  ],
+  "hr": [
+    {
+      "id": "hr1",
+      "question": "Tell me about yourself.",
+      "model_answer": "A strong answer briefly summarizes your professional background, highlights relevant skills and achievements, and connects your experience to the role you are applying for, ideally following a past, present, future structure within about one to two minutes.",
+      "keywords": ["background", "skills", "achievements", "relevant", "concise", "role"]
+    },
+    {
+      "id": "hr2",
+      "question": "What is your greatest weakness?",
+      "model_answer": "A good answer names a real, non critical weakness, gives a specific example, and explains the concrete steps you are taking to improve it, showing self awareness and a growth mindset rather than a disguised strength or a generic cliche.",
+      "keywords": ["self awareness", "specific example", "improvement", "growth", "honest"]
+    },
+    {
+      "id": "hr3",
+      "question": "Describe a time you faced a conflict with a team member and how you resolved it.",
+      "model_answer": "A strong answer uses the STAR method to describe the Situation, Task, Action, and Result, focusing on calm communication, active listening, finding common ground, and a positive outcome that improved the working relationship or the project.",
+      "keywords": ["star method", "situation", "task", "action", "result", "communication", "resolution"]
+    },
+    {
+      "id": "hr4",
+      "question": "Why do you want to work for this company?",
+      "model_answer": "A compelling answer connects specific things about the company, such as its mission, products, culture, or growth trajectory, to your own career goals and values, showing genuine research and alignment rather than a generic answer that could apply to any employer.",
+      "keywords": ["company mission", "research", "alignment", "career goals", "specific", "culture"]
+    },
+    {
+      "id": "hr5",
+      "question": "Where do you see yourself in five years?",
+      "model_answer": "A thoughtful answer shows ambition balanced with realism, connecting your growth path to opportunities that could exist at this company, such as taking on more responsibility, developing deeper expertise, or moving into leadership, while remaining flexible and genuine.",
+      "keywords": ["growth", "ambition", "realistic", "leadership", "expertise", "flexible"]
+    }
+  ]
+}

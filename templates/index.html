@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Welcome — AI Interview Assistant{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Practice Interviews. Get Instant AI Feedback.</h1>
+    <p class="subtitle">
+        Automated technical &amp; HR question generation, NLP-powered response
+        analysis, and performance tracking — all in one place.
+    </p>
+
+    <form method="POST" class="name-form">
+        <input type="text" name="name" placeholder="Enter your name to begin" required maxlength="40">
+        <button type="submit">Start Practicing →</button>
+    </form>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🧠 Smart Question Bank</h3>
+            <p>Technical questions across Python, SQL, and DSA, plus common HR / behavioral prompts.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 NLP Response Analysis</h3>
+            <p>TF-IDF semantic similarity, keyword coverage, filler-word detection, and structure scoring.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📈 Performance Tracking</h3>
+            <p>Track your scores over time and by category to see exactly where to improve.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

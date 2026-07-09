@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Progress — AI Interview Assistant{% endblock %}
+{% block content %}
+
+<h2>Your Performance Dashboard</h2>
+
+{% if summary.total_answered == 0 %}
+<div class="panel">
+    <p>You haven't answered any questions yet. <a href="{{ url_for('practice') }}">Start practicing →</a></p>
+</div>
+{% else %}
+
+<div class="stat-row">
+    <div class="stat-card">
+        <span class="stat-value">{{ summary.total_answered }}</span>
+        <span class="stat-label">Questions Answered</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ summary.avg_score }}</span>
+        <span class="stat-label">Average Score</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ summary.by_category|length }}</span>
+        <span class="stat-label">Categories Practiced</span>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Score by Category</h3>
+    <div class="category-scores">
+        {% for cat, score in summary.by_category.items() %}
+        <div class="cat-score-row">
+            <span class="cat-name">{{ cat|capitalize }}</span>
+            <div class="bar"><div class="bar-fill" style="width: {{ score }}%"></div></div>
+            <span class="cat-score-val">{{ score }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Recent Answers</h3>
+    <table class="history-table">
+        <thead><tr><th>Question</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for item in summary.recent_trend|reverse %}
+            <tr>
+                <td>{{ item.question }}...</td>
+                <td><span class="score-pill">{{ item.score }}</span></td>
+                <td class="muted">{{ item.date[:10] }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endif %}
+{% endblock %}

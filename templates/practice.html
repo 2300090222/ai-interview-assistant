@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Practice — AI Interview Assistant{% endblock %}
+{% block content %}
+
+<section id="category-select" class="panel">
+    <h2>Choose a Category</h2>
+    <p class="muted">Pick an interview track to start a practice session.</p>
+    <div class="category-grid">
+        {% for key, label in categories.items() %}
+        <button class="category-btn" data-category="{{ key }}">{{ label }}</button>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="question-panel" class="panel hidden">
+    <div class="qp-header">
+        <span id="category-tag" class="tag"></span>
+        <span id="progress-tag" class="muted"></span>
+    </div>
+    <h2 id="question-text">Loading question...</h2>
+    <textarea id="answer-box" rows="8" placeholder="Type your answer here..."></textarea>
+    <div class="btn-row">
+        <button id="submit-btn" class="primary-btn">Submit Answer</button>
+        <button id="skip-btn" class="secondary-btn">Skip Question</button>
+    </div>
+</section>
+
+<section id="feedback-panel" class="panel hidden">
+    <div class="score-header">
+        <div class="score-circle" id="score-circle">
+            <span id="score-value">--</span>
+        </div>
+        <div>
+            <h2 id="verdict-text">--</h2>
+            <p class="muted">Overall score for this answer</p>
+        </div>
+    </div>
+
+    <div class="metric-grid">
+        <div class="metric">
+            <h4>Semantic Relevance</h4>
+            <div class="bar"><div class="bar-fill" id="bar-semantic"></div></div>
+            <span id="val-semantic">--%</span>
+        </div>
+        <div class="metric">
+            <h4>Keyword Coverage</h4>
+            <div class="bar"><div class="bar-fill" id="bar-keyword"></div></div>
+            <span id="val-keyword">--%</span>
+        </div>
+        <div class="metric">
+            <h4>Filler Word Ratio</h4>
+            <div class="bar"><div class="bar-fill filler" id="bar-filler"></div></div>
+            <span id="val-filler">--%</span>
+        </div>
+    </div>
+
+    <div id="missed-keywords" class="info-box hidden">
+        <strong>Concepts you may have missed:</strong>
+        <span id="missed-list"></span>
+    </div>
+
+    <div class="tips-box">
+        <strong>Feedback &amp; Tips</strong>
+        <ul id="tips-list"></ul>
+    </div>
+
+    <div class="btn-row">
+        <button id="next-btn" class="primary-btn">Next Question →</button>
+        <a href="{{ url_for('history') }}" class="secondary-btn as-link">View Progress</a>
+    </div>
+</section>
+
+<section id="done-panel" class="panel hidden">
+    <h2>🎉 You've completed all questions in this category!</h2>
+    <div class="btn-row">
+        <button onclick="location.reload()" class="primary-btn">Practice Another Category</button>
+        <a href="{{ url_for('history') }}" class="secondary-btn as-link">View Progress</a>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

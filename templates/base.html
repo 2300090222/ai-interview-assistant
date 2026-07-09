@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AI Interview Assistant{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+    <a href="{{ url_for('index') }}" class="brand">🎯 AI Interview Assistant</a>
+    {% if session.get('user_name') %}
+    <div class="nav-links">
+        <span class="nav-user">Hi, {{ session.get('user_name') }}</span>
+        <a href="{{ url_for('practice') }}">Practice</a>
+        <a href="{{ url_for('history') }}">Progress</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    {% endif %}
+</nav>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p>AI Interview Assistant — Python · SQL · NLP · Flask</p>
+</footer>
+</body>
+</html>
